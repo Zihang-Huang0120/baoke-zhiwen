@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>保科智问｜保险科技课程教育智能体</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">保</div>
+          <div>
+            <h1>保科智问</h1>
+            <p>保险科技课程教育智能体</p>
+          </div>
+        </div>
+
+        <section class="panel status-panel">
+          <div class="panel-label">系统状态</div>
+          <div class="status-row">
+            <span class="dot" id="modelDot"></span>
+            <span id="modelStatus">正在检测模型...</span>
+          </div>
+          <div class="stat-grid">
+            <div><b id="chunkCount">--</b><span>知识片段</span></div>
+            <div><b id="sourceCount">--</b><span>资料来源</span></div>
+            <div><b id="tagCount">--</b><span>主题标签</span></div>
+            <div><b id="modeCount">7</b><span>教学模式</span></div>
+          </div>
+        </section>
+
+        <section class="panel mode-panel">
+          <div class="panel-label">选择场景</div>
+          <div class="mode-grid" id="modeGrid">
+            <button class="mode-btn" data-mode="concept">课程问答</button>
+            <button class="mode-btn" data-mode="case">案例研学</button>
+            <button class="mode-btn" data-mode="homework">作业辅导</button>
+            <button class="mode-btn" data-mode="teacher">教师助手</button>
+            <button class="mode-btn" data-mode="lab">数据实训</button>
+            <button class="mode-btn" data-mode="review">作业批改</button>
+            <button class="mode-btn active" data-mode="auto">自动识别</button>
+          </div>
+          <p class="mode-help" id="modeHelp">自动判断问题类型，并切换下方推荐示例。</p>
+        </section>
+
+        <section class="panel scope-panel">
+          <div class="panel-label">回答边界</div>
+          <div class="scope-grid" id="scopeGrid">
+            <button class="scope-btn" data-scope="strict">只按资料</button>
+            <button class="scope-btn active" data-scope="balanced">课程+通识</button>
+            <button class="scope-btn" data-scope="explore">开放拓展</button>
+          </div>
+          <p>通识内容会单独标注；实时网页资料建议通过 Coze/Dify 接入搜索插件。</p>
+        </section>
+
+        <section class="panel source-panel">
+          <div class="panel-label">知识库来源</div>
+          <ul id="sourceList"></ul>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">RAG 检索增强 · 资料工作台 · 多场景教学 · DeepSeek 国产大模型</p>
+            <h2>把课程资料、案例实训和课堂活动连接起来</h2>
+          </div>
+          <div class="runtime-pill" id="runtimePill">DeepSeek 接入</div>
+        </header>
+
+        <section class="workflow-panel" aria-label="教学闭环">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">四环节教学闭环</p>
+              <h3>从课前知识点到课后批改复盘</h3>
+            </div>
+            <button class="ghost-btn" id="lessonPlanBtn">生成教学闭环</button>
+          </div>
+          <div class="workflow-band">
+            <div><span>1</span><b>课前预习</b><p>生成知识点、预习题和概念定位</p></div>
+            <div><span>2</span><b>课中讨论</b><p>把保险业务场景连接到算法机制</p></div>
+            <div><span>3</span><b>数据实训</b><p>输出手动操作流程和代码骨架</p></div>
+            <div><span>4</span><b>批改复盘</b><p>形成量表反馈、修改建议和复核线索</p></div>
+          </div>
+        </section>
+
+        <section class="case-library" aria-label="数据分析案例库">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">ML-DM 数据分析案例 · 可点击生成实训流程</p>
+              <h3>数据分析案例库</h3>
+            </div>
+          </div>
+          <div class="case-grid">
+            <button class="case-card example-btn" data-mode="lab" data-question="请基于支持向量回归的市财政收入分析案例，设计一份适合保险科技课程的数据分析实训流程。"><b>SVR 财政收入预测</b><span>迁移到保费、赔付与风险因子预测</span></button>
+            <button class="case-card example-btn" data-mode="lab" data-question="请基于航空公司客户价值分析案例，说明K-Means客户分层如何迁移到保险客户画像。"><b>航空客户价值分析</b><span>K-Means 客户价值分层与画像</span></button>
+            <button class="case-card example-btn" data-mode="case" data-question="请结合客户分群雷达图和客户类型占比图，讲解K-Means信用卡高风险客户识别案例的结果解释。"><b>K-Means 图证解读</b><span>雷达图、占比图与风险客户画像</span></button>
+            <button class="case-card example-btn" data-mode="lab" data-question="请基于信用卡高风险客户识别案例，设计保险反欺诈或高风险客户识别的数据分析步骤。"><b>信用卡高风险客户</b><span>K-Means 风险识别与分群解释</span></button>
+            <button class="case-card example-btn" data-mode="lab" data-question="请基于O2O优惠券使用预测案例，讲解决策树、梯度提升和XGBoost在保险欺诈识别中的类比用法。"><b>O2O 使用预测</b><span>决策树 / XGBoost 二分类预测</span></button>
+            <button class="case-card example-btn" data-mode="lab" data-question="请基于ARIMA金融服务机构资金流量预测案例，设计保险公司现金流或偿付能力监测实训。"><b>ARIMA 资金流预测</b><span>时间序列与资产负债管理</span></button>
+            <button class="case-card example-btn" data-mode="lab" data-question="请基于Apriori关联规则案例，说明如何做保险产品组合推荐或客户行为模式识别。"><b>Apriori 关联规则</b><span>产品组合、交叉销售与行为模式</span></button>
+            <button class="case-card example-btn" data-mode="lab" data-question="请基于随机森林客户细分预测案例，设计一份车险客户画像和续保预测课堂实训。"><b>随机森林客户细分</b><span>车险画像、续保预测与模型评估</span></button>
+          </div>
+        </section>
+
+        <section class="practice-panel" aria-label="数据实训与作业批改">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">手动操作流程 · Python代码骨架 · 作业批改量表</p>
+              <h3>数据实训与作业批改</h3>
+            </div>
+          </div>
+          <div class="practice-actions">
+            <button class="practice-btn" data-artifact="kmeans_lab">🧪 K-Means实训流程</button>
+            <button class="practice-btn" data-artifact="risk_code">💻 风险识别代码骨架</button>
+            <button class="practice-btn" data-artifact="rubric">📊 作业批改量表</button>
+            <button class="practice-btn" data-artifact="review_demo">📝 模拟批改反馈</button>
+          </div>
+        </section>
+
+        <section class="assessment-panel" aria-label="作业出题与考试命题">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">课后作业 · 阶段测验 · 参考答案 · 评分标准</p>
+              <h3>作业出题与考试命题</h3>
+            </div>
+          </div>
+          <div class="assessment-actions">
+            <button class="practice-btn" data-artifact="homework_questions">✍️ 课后作业题</button>
+            <button class="practice-btn" data-artifact="exam_questions">🧾 考试题组</button>
+            <button class="practice-btn" data-artifact="answer_key">✅ 答案要点</button>
+            <button class="practice-btn" data-artifact="blueprint">📐 命题蓝图</button>
+          </div>
+        </section>
+
+        <section class="studio-panel" aria-label="资料转化工作台">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">资料转化工作台 · 把课程来源转化为可用的教学材料</p>
+              <h3>资料转化工作台</h3>
+            </div>
+          </div>
+          <div class="studio-actions">
+            <button class="studio-btn" data-artifact="guide">📘 学习指南</button>
+            <button class="studio-btn" data-artifact="brief">📌 资料速览</button>
+            <button class="studio-btn" data-artifact="discussion">🧑‍🏫 课堂讨论</button>
+          </div>
+          <div class="platform-actions">
+            <span>平台化部署：</span>
+            <button class="platform-btn" data-platform="compare">方案对比</button>
+            <button class="platform-btn" data-platform="connect">联网接入说明</button>
+            <button class="platform-btn" data-platform="coze">Coze 快速版</button>
+            <button class="platform-btn" data-platform="dify">Dify 可控版</button>
+          </div>
+        </section>
+
+        <section class="chat-area" aria-label="智能体问答区">
+          <div class="messages" id="messages">
+            <article class="message assistant">
+              <div class="avatar">AI</div>
+              <div class="bubble welcome-bubble">
+                <p><strong>你好，我是保科智问</strong>，《保险科技》课程的 AI 学习助手。</p>
+                <p>我会先依据课程讲义、保险精算教材、机器学习与风险管理参考资料检索，再把 K-Means 客户分群等内容放到案例研学和数据实训中讲解。</p>
+                <p>你可以提问概念、案例、数据实训、作业出题、作业批改或教师备课任务；回答会尽量保留来源页码、步骤和可复用的 Markdown 结构。</p>
+              </div>
+            </article>
+          </div>
+
+          <form class="composer" id="chatForm">
+            <textarea id="questionInput" rows="3" placeholder="在这里输入问题：例如让AI生成课前知识点、讲解案例、输出数据分析代码骨架或批改报告。Ctrl/⌘ + Enter 发送"></textarea>
+            <button type="submit" id="sendButton">发送</button>
+          </form>
+          <div class="prompt-dock" id="promptDock" aria-label="推荐示例问题">
+            <span>推荐示例</span>
+            <button class="example-btn" data-mode="concept" data-question="什么是道德风险？它和保险欺诈有什么区别？">解释道德风险是什么</button>
+            <button class="example-btn" data-mode="teacher" data-question="围绕保险欺诈与人工智能，生成课前预习知识点和3道检查题。">生成课前预习题</button>
+            <button class="example-btn" data-mode="case" data-question="K-Means算法的基本步骤是什么？在信用卡客户分群中怎么用？">讲解客户分群案例</button>
+            <button class="example-btn" data-mode="lab" data-question="请教学生一步步完成K-Means客户分群数据分析，并给出Python代码骨架。">生成数据实训流程</button>
+            <button class="example-btn" data-mode="teacher" data-question="围绕保险欺诈与人工智能，生成一组课后作业题，并附评分要点。">生成课后作业题</button>
+            <button class="example-btn" data-mode="review" data-question="请按评分量表批改一段保险科技数据分析实验报告，并给出修改建议。">批改一段实验报告</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="avatar"></div>
+        <div class="bubble"></div>
+      </article>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
